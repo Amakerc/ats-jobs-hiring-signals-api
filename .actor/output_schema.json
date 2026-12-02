@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "ATS Jobs & Hiring Signals API Output",
+  "description": "Structured dataset containing per-company hiring velocity summaries and normalized open job postings with compensation ranges, remote flags, and AI/Security/Sales hiring signals.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "ATS Jobs & Hiring Signals Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

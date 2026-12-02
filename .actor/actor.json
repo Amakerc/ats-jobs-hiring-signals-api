@@ -1,0 +1,72 @@
+{
+  "actorSpecification": 1,
+  "name": "ats-jobs-hiring-signals-api",
+  "title": "ATS Jobs & Hiring Signals API — Greenhouse, Lever & Ashby",
+  "description": "Fetch structured jobs, salary ranges, remote flags & AI/Security/Sales hiring velocity from Greenhouse, Lever, Ashby, SmartRecruiters & Workable public JSON APIs — zero proxy, zero HTML breakage, Clay/n8n/MCP-ready.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "ATS Jobs & Company Hiring Signals Dataset",
+      "fields": {
+        "schemaVersion": 1,
+        "type": "object",
+        "properties": {
+          "recordType": { "type": "string", "title": "Record Type" },
+          "companySlug": { "type": "string", "title": "Company Slug" },
+          "atsProvider": { "type": "string", "title": "ATS Provider" },
+          "boardUrl": { "type": "string", "title": "Board URL" },
+          "jobId": { "type": ["string", "null"], "title": "Job ID" },
+          "title": { "type": ["string", "null"], "title": "Job Title" },
+          "department": { "type": ["string", "null"], "title": "Department" },
+          "location": { "type": ["string", "null"], "title": "Location" },
+          "isRemote": { "type": ["boolean", "null"], "title": "Remote" },
+          "employmentType": { "type": ["string", "null"], "title": "Employment Type" },
+          "compensation": { "type": ["object", "null"], "title": "Compensation" },
+          "postedAt": { "type": ["string", "null"], "title": "Posted At" },
+          "applyUrl": { "type": ["string", "null"], "title": "Apply URL" },
+          "hiringSignals": { "type": ["object", "null"], "title": "Hiring Signals" }
+        }
+      },
+      "views": {
+        "overview": {
+          "title": "Jobs & Hiring Signals Overview",
+          "transformation": {
+            "fields": [
+              "recordType",
+              "companySlug",
+              "atsProvider",
+              "title",
+              "department",
+              "location",
+              "isRemote",
+              "compensation",
+              "postedAt",
+              "applyUrl",
+              "hiringSignals"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "recordType": { "label": "Type", "format": "text" },
+              "companySlug": { "label": "Company", "format": "text" },
+              "atsProvider": { "label": "ATS", "format": "text" },
+              "title": { "label": "Role Title", "format": "text" },
+              "department": { "label": "Department", "format": "text" },
+              "location": { "label": "Location", "format": "text" },
+              "isRemote": { "label": "Remote", "format": "boolean" },
+              "applyUrl": { "label": "Apply Link", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

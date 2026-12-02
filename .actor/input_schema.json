@@ -1,0 +1,72 @@
+{
+  "title": "ATS Jobs & Hiring Signals API Input",
+  "description": "Extract structured open jobs, salary bands, remote flags, and department hiring velocity from Greenhouse, Lever, Ashby, SmartRecruiters, and Workable public JSON APIs — zero proxy required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "ATS Board URLs or provider:slug Targets",
+      "type": "array",
+      "description": "List of ATS job board URLs (e.g. https://boards.greenhouse.io/anthropic, https://jobs.ashbyhq.com/linear, https://jobs.lever.co/mistral) or shorthand provider:slug (e.g. greenhouse:stripe, ashby:polar). Up to 500 boards per run.",
+      "editor": "stringList",
+      "prefill": [
+        "https://boards.greenhouse.io/anthropic",
+        "https://jobs.ashbyhq.com/linear",
+        "https://jobs.ashbyhq.com/polar"
+      ],
+      "default": [
+        "https://boards.greenhouse.io/anthropic",
+        "https://jobs.ashbyhq.com/linear",
+        "https://jobs.ashbyhq.com/polar"
+      ],
+      "minItems": 1,
+      "maxItems": 500
+    },
+    "keywordFilter": {
+      "title": "Optional Role Keyword Filter",
+      "type": "string",
+      "description": "Only return job postings matching this case-insensitive keyword or comma-separated list (e.g. AI, Python, Security, Engineer). Leave blank to return all open roles.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "remoteOnly": {
+      "title": "Remote Roles Only",
+      "type": "boolean",
+      "description": "Filter returned postings to roles tagged or described as Remote.",
+      "default": false
+    },
+    "maxJobsPerCompany": {
+      "title": "Max Jobs per Company Board",
+      "type": "integer",
+      "description": "Cap extracted jobs per company to control pay-per-event spend (0 = unlimited).",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "includeDescriptionText": {
+      "title": "Include Clean Job Description Text",
+      "type": "boolean",
+      "description": "Strip HTML and include clean plain-text job descriptions (useful for RAG/LLM matching).",
+      "default": false
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Requests",
+      "type": "integer",
+      "description": "Number of company ATS boards queried concurrently.",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutSecs": {
+      "title": "HTTP Request Timeout (Seconds)",
+      "type": "integer",
+      "description": "Per-request HTTP timeout in seconds.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 45
+    }
+  },
+  "required": [
+    "targets"
+  ]
+}

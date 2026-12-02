@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "events": {
+    "apify-actor-start": {
+      "eventTitle": "Actor start",
+      "eventDescription": "Minimal startup fee charged once per Actor run.",
+      "eventPriceUsd": 0.0001
+    },
+    "company-board-fetched": {
+      "eventTitle": "Company ATS board & hiring velocity summary",
+      "eventDescription": "Charged per successfully queried ATS board with aggregated AI/Security/Sales hiring velocity signals. Invalid or 404 boards are never charged.",
+      "eventPriceUsd": 0.015
+    },
+    "job-posting-extracted": {
+      "eventTitle": "Structured job posting extracted",
+      "eventDescription": "Charged per normalized job posting returned ($1.50 per 1,000 jobs).",
+      "eventPriceUsd": 0.0015
+    }
+  }
+}
